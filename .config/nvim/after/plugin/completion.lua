@@ -5,7 +5,7 @@ if not installed then
 	return
 end
 
-require("frkl.mini.snippets")
+-- require("frkl.mini.snippets")
 cmp.build():wait(60000)
 
 local menu_draw = {
@@ -109,6 +109,9 @@ local opts = {
 	},
 
 	completion = {
+		trigger = {
+			show_on_blocked_trigger_characters = { " ", "\n", "\t", "{", "}", "[", "]", "(", ")" },
+		},
 		list = {
 			selection = {
 				preselect = false,
@@ -144,8 +147,6 @@ local opts = {
 		},
 	},
 
-	snippets = { preset = 'mini_snippets' },
-	-- 'dadbod', 'nvim-px-to-rem',
-	-- 'laravel'
+	-- snippets = { preset = "mini_snippets" },
 }
 cmp.setup(opts)

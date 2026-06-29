@@ -1,7 +1,7 @@
 {
     "php": {
         "prefix": "php",
-        "body": [ "<?php $1${0| ?>, |}" ],
+        "body": [ "<?php $0${1| ?>, |}" ],
         "condition": "vim.bo.filetype == 'php' or vim.fn.synIDattr(vim.fn.synID(vim.fn.line('.'), vim.fn.col('.'), 1), 'name') == 'php'"
     },
     "phpe": {

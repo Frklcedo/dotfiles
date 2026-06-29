@@ -44,6 +44,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
 	hl.exec_cmd("nm-applet &")
 	hl.exec_cmd("waybar & hyprpaper")
+	hl.exec_cmd("~/.config/hypr/xdg-desktop-portal-hyprland.sh")
 	hl.exec_cmd("hyprctl setcursor Vimix Cursors 24")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store ")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store ")
@@ -55,6 +56,9 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")

@@ -5,14 +5,25 @@ if not installed then
 end
 local gen_loader = mini_snippets.gen_loader
 
-local function extend_filetypes(lang, fts)
-	local new_patterns = {}
-	local default_patterns = {
+local function default_patterns_for(lang)
+    return {
 		lang .. "/**/*.json",
 		lang .. "/**/*.lua",
 		"**/" .. lang .. ".json",
 		"**/" .. lang .. ".lua",
 	}
+end
+
+local function extend_filetypes(langs, fts)
+	local new_patterns = {}
+    local default_patterns = {}
+    if type(langs) == "string" then
+        default_patterns = default_patterns_for(langs)
+    elseif type(langs) == "table" then
+        for _, lang in ipairs(langs) do
+            vim.list_extend(default_patterns, default_patterns_for(lang))
+        end
+    end
 
 	for _, ft in ipairs(fts) do
 		table.insert(new_patterns, "**/" .. ft .. "/**/*.json")
@@ -27,7 +38,7 @@ local lang_config = {
 		typescript = extend_filetypes("typescript", { "vue" }),
 		javascript = extend_filetypes("javascript", { "vue" }),
 		blade = extend_filetypes("blade", { "blade" }),
-		html = extend_filetypes("html", { "php" }),
+		html = extend_filetypes({ "html", "php" }, { "html", "php" }),
 	},
 }
 
