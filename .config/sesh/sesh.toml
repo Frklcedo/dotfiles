@@ -30,9 +30,9 @@ name = "npm"
 startup_script = "npm run dev"
 
 [[window]]
-name = "artisan.serve"
+name = "artisan_serve"
 startup_script = "php artisan serve"
 
 [[window]]
-name = "composer.dev"
+name = "composer_dev"
 startup_script = "composer run dev"
