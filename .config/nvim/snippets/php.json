@@ -54,7 +54,7 @@
     "phpforeach": {
         "prefix": "php:foreach",
         "body": [
-            "<?php foreach(${1:data} as ${2:$value}${3|, => |}) { ?>",
+            "<?php foreach (${1:data} as ${2:value}) { ?>",
                 "$0",
                 "<?php } ?>"
         ],
