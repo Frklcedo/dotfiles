@@ -28,7 +28,7 @@
 
         "battery",
         "battery#bat2",
-        "mpd",
+        // "mpd",
         "network",
         "wireplumber",
         "memory",

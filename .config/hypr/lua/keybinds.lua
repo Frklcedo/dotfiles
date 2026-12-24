@@ -170,6 +170,7 @@ hl.bind(mainMod .. " + O", hl.dsp.submap("apps"))
 hl.define_submap("apps", "reset", function()
 	hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(fileManager))
 	hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("~/scripts/flatpak_launcher.sh"))
+	hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("~/scripts/script_launcher.sh"))
 
     define_special_workspace(mainMod .. " + M", "musicplayer", "spotify-launcher", "spotify")
 

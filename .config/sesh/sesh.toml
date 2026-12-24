@@ -7,7 +7,7 @@ preview_command = "exa -alg --color=always --group-directories-first"
 [[session]]
 name = "home"
 path = "~/"
-windows = [ "notes", ]
+windows = []
 disable_startup_command = true
 
 [[session]]
@@ -19,7 +19,7 @@ startup_command = "nvim ~/.config/sesh/sessions.toml"
 [[session]]
 name = "notes"
 path = "~/notes/personal/"
-startup_command = "nvim -c ':Obsidian today'"
+startup_command = "nvim -c ':Obsidian dailies -30 0'"
 
 [[window]]
 name = "term"
