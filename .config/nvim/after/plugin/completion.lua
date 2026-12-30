@@ -6,8 +6,6 @@ if not installed then
 end
 
 -- require("frkl.mini.snippets")
-cmp.build():wait(60000)
-
 local menu_draw = {
 	columns = {
 		{ "kind_icon" },
